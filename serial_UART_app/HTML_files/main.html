@@ -1,0 +1,16 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GNSS App</title>
+  <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+<body>
+<div class="container">
+    <button id="transmit" class="runButton" type='submit' onclick="window.location.href = 'transmit';">Transmit</button>
+    <button id="receive" class="runButton" type='submit' onclick="window.location.href = 'receive';">Receive</button>
+</div>
+</body>
+</html>

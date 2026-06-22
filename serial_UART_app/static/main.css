@@ -1,0 +1,148 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f4f4f4;
+  }
+  
+  .container {
+    width: 90%; /* Adjust as needed */
+    max-width: 800px; /* Max width for larger screens */
+    height: 85vh; /* 75% of viewport height */
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+    /*justify-content: flex-end; /* Align items to the bottom */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    padding: 20px;
+    overflow: scroll;
+  }
+  
+  .header-section{
+    padding: 25px 0px;
+  }
+  .header-section h1{
+    font-weight: 500;
+    font-size: 1.7rem;
+    text-transform: uppercase;
+    color: #707EA0;
+    margin: 0px;
+    margin-bottom: 8px;
+  }
+  .header-section p{
+    margin: 5px;
+    font-size: 0.95rem;
+    color: #707EA0;
+  }
+  .input-container {
+    display: none;
+    margin-bottom: 20px;
+    position: relative; /* Position relative for absolute positioning of file input label */
+  }
+  
+  .input-container label {
+    display: inline-block;
+    width: 180px;
+    text-align: right;
+    align-items: left;
+    padding: 10px 20px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .input-container label:hover {
+    background-color: #a2cdfa;
+  }
+  
+  .input-container input[type="file"]:disabled + label {
+    opacity: 0.7; /* Reduce opacity when disabled */
+    cursor: default; /* Change cursor to default when disabled */
+    pointer-events: none; /* Disable pointer events */
+  }
+  
+  .input-container input[type="file"]:disabled + label:hover {
+    background-color: initial; /* Reset background color on hover when disabled */
+  }
+  /* Style the tab */
+  .tab {
+    background-color: #c0c0c0;
+    position:fixed;
+    top:0;
+    display: inline-block;
+    width:100%;
+    z-index:100;
+    overflow: hidden;
+    border: 1px solid #ccc;
+    background-color: #f1f1f1;
+  }
+  
+  /* Style the buttons inside the tab */
+  .tab button {
+    background-color: inherit;
+    float: center;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    transition: 0.3s;
+    font-size: 17px;
+  }
+  
+  /* Change background color of buttons on hover */
+  .tab button:hover {
+    background-color: #ddd;
+  }
+  
+  .tablinks{
+    float: left;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: 17px;
+    width: 50%;
+  }
+  
+  .tab button.active {
+    background-color: #ccc;
+  }
+  
+  /* Style the tab content */
+  .tabcontent {
+    display: none;
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-top: none;
+  }
+  
+  .runButton {
+    width: 150px; /* Adjust width as needed */
+    padding: 10px;
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .runButton:hover {
+    background-color: #02741b;
+  }
+  
+  .runButton:disabled {
+    opacity: 0.7; /* Reduce opacity when disabled */
+    cursor: default; /* Change cursor to default when disabled */
+    pointer-events: none; /* Disable pointer events */
+  }

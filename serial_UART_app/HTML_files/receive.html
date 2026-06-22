@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GNSS App</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <link rel="stylesheet" href="{% static 'main.css' %}">
+  <script src="{% static 'Receive_port.js' %}"></script>
+</head>
+<body>
+  <div class="tab">
+    <button id="tab1" class="tablinks" onclick="openTab(event, 'Transmit')" disabled>Transmit</button>
+    <button id="tab2" class="tablinks" onclick="openTab(event, 'Receive')">Receive</button>
+  </div>
+  <div class="container">
+    <div id="Transmit" class="input-container" style = "display: none;">
+        <label for="ports_t">Choose a port:</label>
+        <select name="ports_t" id="ports_t">
+        </select>
+        <div class= "header-section">
+          <h1>Transmit</h1>
+        </div>
+        <button id="StartTransmitButton" class="runButton" type='submit'>Start</button>
+        <button id="StartRecordButton" class="runButton">Record</button>
+        <textarea id="TextAreaForTransmit" rows="4" cols="80" readonly></textarea>
+    </div>
+    <div id="Receive" class="input-container" style="height: 80%;" style = "display: block;">
+        <button id="portButton">Open port</button><br>
+        <div class= "header-section">
+          <h1>Receive</h1>
+        </div>
+        <button id="StartReceiveButton" class="runButton" onclick="connectSerial_receive()">Start</button>
+        <textarea id="TextAreaForRecieve" rows="4" cols="80" readonly></textarea>
+    </div>
+  </div>
+  </form>
+  <script>
+    function openTab(evt, evtName) {
+      var i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("input-container");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+      }
+      tablinks = document.getElementsByClassName("tablinks");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+      }
+      document.getElementById(evtName).style.display = "block";
+      evt.currentTarget.className += " active";
+    }
+    function populate_dropdown (av_ports) {
+        //var arr = my_ports;
+        var select = document.getElementById("ports_r");
+        var options=av_ports;
+        select.innerHTML = "";
+        for(var i = 0; i < options.length; i++) {
+            var opt = options[i];
+            var el = document.createElement("option");
+            el.textContent = opt;
+            el.value = opt;
+            select.appendChild(el);
+        }
+        var select_t = document.getElementById("ports_t");
+        select_t.innerHTML = "";
+        for(var i = 0; i < options.length; i++) {
+            var opt = options[i];
+            var el = document.createElement("option");
+            el.textContent = opt;
+            el.value = opt;
+            select_t.appendChild(el);
+        }
+    }
+    
+    document.getElementById('portButton').addEventListener('click', () => {
+      portButton = document.getElementById("portButton");
+      if (navigator.serial) {
+        // label for the button will change depending on what you do:
+        let buttonLabel = "Open port";
+        // if port is open, close it; if closed, open it:
+        if (portButton.innerHTML == buttonLabel) { 
+          open_port();
+          //connectSerial();
+          buttonLabel = "Close port";
+        } else {
+          close_port_receive();
+        }      
+        // change button label:
+        portButton.innerHTML = buttonLabel;
+      } else {
+        alert('Web Serial API not supported.');
+      }
+    });
+
+
+  </script>
+</body>
+</html>
